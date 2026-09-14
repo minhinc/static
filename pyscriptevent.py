@@ -52,6 +52,7 @@ async def on_event(event):
   formobj.querySelector('#dateid').style.border='1px solid red'
 
 for i in document.querySelectorAll('.mandatory'):
+ print(f'{i=}')
  if re.search(r'^(selecttechid|dateid)$',i.id):
   i.addEventListener('change',on_event)
  else:
