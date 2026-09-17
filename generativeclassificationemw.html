@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Generative Classification with Electromagnetic wave filtering</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+   @media screen and (min-width: 800px) {
+    body {
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #3c3c3c;
+      background-color: #f8f9fb;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+   }
+
+   @media screen and (min-width: 601px) and (max-width: 799px) {
+     body {
+       padding: 15px 20px;
+       box-sizing: border-box;
+       font-family: sans-serif;
+       line-height: 1.5;
+       color: #3c3c3c;
+       background-color: #f8f9fb;
+     }
+   }
+   
+   @media screen and (max-width: 600px) {
+    /* 1. The Mobile "Shield" - Prevents horizontal scrolling */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden; /* Stops the horizontal wiggle */
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      padding: 15px; /* Gives text some breathing room on mobile */
+      box-sizing: border-box;
+      word-wrap: break-word; /* Forces long URLs/words to wrap */
+      overflow-wrap: break-word;
+      font-family: sans-serif;
+      line-height: 1.5;
+
+      color: #3c3c3c;
+      background-color: #f8f9fb;
+    }
+
+    /* 2. Ensure all elements respect the width */
+    * {
+      box-sizing: border-box;
+    }
+   }
+
+   h1, h2, h3 { color: #3f51b5; font-weight: 700; }
+
+   pre:has(code) {
+    background-color: #f0f0f0 !important;
+    color: #333 !important;
+
+    /* Shrink to content width */
+    width: -webkit-fit-content;
+    width: fit-content;
+
+    /* Cap at viewport — no page-level overflow */
+    max-width: 100% !important;
+    box-sizing: border-box;
+
+    /* Scroll inside the block when wider than screen */
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+
+    padding: 0.8em 1.2em;
+    border-radius: 4px;
+    margin: 1em 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9em;
+    line-height: 1.5;
+
+    /* Keep lines intact — CRITICAL for ascii/text blocks */
+    white-space: pre !important;
+
+    /* ↓ These two lines are the fix.
+       They cancel out the overflow-wrap: break-word and
+       word-wrap: break-word inherited from body on mobile,
+       which was causing ascii/text lines to wrap instead of scroll. */
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  pre code {
+    white-space: inherit !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+   
+   /* When pandoc uses --highlight-style it wraps pre in div.sourceCode.
+      Give the wrapper the same shrink-to-content behaviour so the
+      background doesn't stretch across the full page either. */
+   div.sourceCode {
+     width: -webkit-fit-content;
+     width: fit-content;
+     max-width: 100%;
+     margin: 1em 0;
+   }
+   
+   div.sourceCode pre {
+     margin: 0;      /* outer div.sourceCode owns the margin */
+   }
+   
+   /* Prevent the page itself from gaining a horizontal scrollbar
+      when a wide code block is present — scrolling stays local. */
+   body {
+     overflow-x: hidden;
+   }
+   /* pre sytling */
+    
+    /* Table of Contents Styling */
+    #TOC {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+      line-height:1.4em;
+    }
+    #TOC ul { list-style: none; padding-left: 15px; }
+    #TOC a { font-size:12pt;text-decoration: none; color: #3f51b5; }
+    #TOC a:hover { text-decoration: underline; }
+
+    /* Custom Indented Subsection Class */
+    .indented-section {
+     /* margin-left: 40px;
+      border-left: 3px solid #e0e0e0;
+      padding-left: 20px; */
+      margin-left: 5px;
+      padding-left: 2px;
+     /* background: #fdfdfd;*/
+    }
+    
+    /* Indent images and tables globally */
+    /* img, table { margin-left: 40px; border-radius: 4px; } */
+    img, table { margin-left: 10px; border-radius: 2px; }
+    table { border-collapse: collapse; background: white; }
+    th, td { border: 1px solid #ddd; padding: 8px 12px; }
+    th { background-color: #f5f5f5; }
+  </style>
+  <style>
+    img { max-width: 300px; cursor: pointer; transition: 0.3s; display: block; margin: 10px 0; }
+    img.expanded { max-width: 100%; cursor: zoom-out; }
+    p {font-size:12pt;line-height:1.5em;color:#222222;}
+    figcaption {margin-left:10%;font-size:8pt;font-weight:bold}
+    #backToTop {
+     /* position: fixed; bottom: 20px; right: 20px; display: none; */
+      position: fixed; bottom: 5%; right: 5%; display: none; 
+      background: #333; color: #fff; border: none; padding: 10px 15px;
+      border-radius: 5px; cursor: pointer; z-index: 1000;
+    }
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      document.querySelectorAll("img").forEach(img => {
+        img.onclick = function() { this.classList.toggle("expanded"); };
+      });
+      const btn = document.createElement("button");
+      btn.innerHTML = "↑ Top"; btn.id = "backToTop";
+      document.body.appendChild(btn);
+      window.onscroll = function() {
+        btn.style.display = (window.scrollY > 100) ? "block" : "none";
+      };
+      btn.onclick = function() { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    });
+  </script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Generative Classification with Electromagnetic wave filtering</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Summary of Sections</h2>
+<ul>
+<li><a href="#introduction">1. Introduction</a></li>
+<li><a href="#problem">2. Problem</a></li>
+<li><a href="#scenario">3. Scenario</a></li>
+<li><a href="#available-solution">4. Available solution</a></li>
+<li><a href="#solution">5. Solution</a>
+<ul>
+<li><a href="#electromagnetic-wave-filtering">5.1 Electromagnetic wave filtering</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="introduction">1. Introduction</h1>
+<p>Generative classification a concept of generating a probability distribution function against each of the sample type. To match an external sample in order to find its class type, likelihood probability for the external sample against each types/class is calculated to find the argmax. Statistical probability distribution gives an insight into how a group of data are distributed in probabilistic manner. For each groups of data, in datataset, probability distribution would be separate and distintive. Creating separate probability distribution for different group of data or different type of data , in dataset, creates different set of electromagnetic wave filters. This article discuss about creating separate and disctintive electromagnetic wave filters where each filter belongs to each type of data. For an unknown sample for classification of the unknown data would be just finding filter belonging to a type data through that the uknown data pass through most smoothly.</p>
+<h1 id="problem">2. Problem</h1>
+<p>In different group of practical or real life data, how to indentify an external data or external sample/example belongs to actualy which gorup of data. If different groups belongs to differnt types of rose flower then an unknown outsider rose flower sample belongs which group of rose flower.</p>
+<h1 id="scenario">3. Scenario</h1>
+<p>When all flower of rose resembles in size and look and feel they differ in species as differnt species have different orthogonal/unrelated/noncollinear feature whose correlated value stands different for different species. The correlated feature value of each flower rose type is separate. if i take corelated feature of rose for which type i question mark would match to one rose type only. This is synonym to enumerating a separate electromagentic wave filter and let checking a electromagnetic wave of certain frequency to pass through a certain filter type only.</p>
+<h1 id="available-solution">4. Available solution</h1>
+<p>This approach of matching a type with diffrent set of tyhpes groups with probability distribution is availble in following books</p>
+<h1 id="solution">5. Solution</h1>
+<p>For each type group correlated features group is addressed through separate probability distribution.</p>
+<h2 id="electromagnetic-wave-filtering">5.1 Electromagnetic wave filtering</h2>
+<p>Filters are designed through elctronics circuit that would let only a range frequence wave to pass it through</p>
+<h3 id="low-pass-filter">5.1.1 Low pass filter</h3>
+<h3 id="hight-pass-filter">5.1.2 Hight pass filter</h3>
+<p>Design separate filter for each group of roses through separate probability distribution functions. Rose of type A feature1 feature2 feature3 feature4</p>
+<p>Steps to be followed a) Access fitting distribution function b) Access fixed parameters of the distribution functions that captures diersity in distibution For example if we take gaussian distributed single feature in rose then mean and variance would capture the diverty distribution</p>
+<p>where new, sigma</p>
+<pre><code>-----------------------------------
+|      |         |        |        |
+-------------------------------------</code></pre>
+</body>
+</html>
